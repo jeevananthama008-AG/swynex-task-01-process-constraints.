@@ -1,0 +1,4 @@
+test_id,test_case,expected_result,expected_status,observed_status,observed_result,evidence
+T01,Normal input (supplied 24-row practice data),"All 24 records pass required-field, station, time, ID and priority checks.",PASS,PASS,No validation errors.,working-input.csv; validation performed with validate() in build_and_validate.py
+T02,Missing or empty input (zero-row dataset),Reject empty input with a clear validation error.,PASS,PASS,Correctly rejected empty input: Input contains zero records.,Empty dataframe test executed with validate() in build_and_validate.py
+T03,Constraint violation (process_min set to 0 for JOB-0001),Reject process_min <= 0.,PASS,PASS,Correctly rejected invalid process_min: process_min must be greater than 0 and at most 10.,Synthetic invalid row created in memory; test executed with validate() in build_and_validate.py

@@ -1,0 +1,10 @@
+constraint,defined_value,basis_or_note
+Station set,Station 1 through Station 5,Observed in supplied practice data; no other station allowed in this model.
+Parallel capacity,1 processing resource per station,Synthetic assumption; no equipment/resource capacity was supplied.
+Queue discipline,FIFO by arrival_min; job_id breaks equal-arrival ties,Synthetic assumption; priority is retained as an input attribute but does not pre-empt FIFO.
+Queue capacity,Maximum 5 waiting jobs per station (service job excluded),Synthetic planning limit; not specified by source data.
+Time units,Minutes,Field names and dictionary describe arrival_min and process_min in minutes.
+Arrival constraint,arrival_min >= 0,Operational validity rule for the simulated timeline.
+Processing constraint,0 < process_min <= 10,10-minute upper bound is a synthetic planning constraint aligned to observed practice range; not a real-world limit.
+Priority values,"high, medium, low",Allowed labels observed in supplied dataset; no priority scheduling behavior assumed.
+Identifiers,job_id must be present and unique,Preserve identifiers as text per data dictionary.
